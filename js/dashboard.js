@@ -15,7 +15,7 @@ function initAdminTheme() {
 }
 
 // ============================================================================
-// BALAGH | بَلاغ — Dashboard Analytics, Reports Table, CSV Export & Messages
+// BALAGHI | بَلاغي — Dashboard Analytics, Reports Table, CSV Export & Messages
 // ============================================================================
 
 import {
@@ -643,7 +643,7 @@ async function initDashboardPage() {
       allReports = reportsRes.data || [];
       allMessages = messagesRes.data || [];
       try { await loadAchievements(); }
-      catch (achievementError) { console.error('BALAGH achievements:', achievementError); setAchievementStatus('تعذر تحميل قائمة الإنجازات. تحقق من تطبيق ترحيل قاعدة البيانات 0004.', true); }
+      catch (achievementError) { console.error('BALAGHI achievements:', achievementError); setAchievementStatus('تعذر تحميل قائمة الإنجازات. تحقق من تطبيق ترحيل قاعدة البيانات 0004.', true); }
       refreshAllViews();
     } catch {
       const msgEl = document.getElementById('dashboard-error-msg');
