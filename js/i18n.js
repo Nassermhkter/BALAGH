@@ -1,5 +1,5 @@
 // ============================================================================
-// BALAGH | بَلاغ — Bilingual Dictionary & RTL/LTR Language Controller (ES6+)
+// BALAGH | بَلاغي — Bilingual Dictionary & RTL/LTR Language Controller (ES6+)
 // ============================================================================
 
 const STORAGE_KEY = 'balagh_language';
@@ -8,7 +8,7 @@ export const translations = {
   en: {
     brand: {
       name: 'BALAGH',
-      arabicName: 'بَلاغ',
+      arabicName: 'بَلاغي',
       tagline: 'Smart Maintenance & Issue Reporting Portal',
       institution: 'Institutional Facilities & Operations',
     },
@@ -335,8 +335,8 @@ export const translations = {
   ar: {
     brand: {
       name: 'BALAGH',
-      arabicName: 'بَلاغ',
-      tagline: 'بوابة الصيانة الذكية والإبلاغ عن الأعطال',
+      arabicName: 'بَلاغي',
+      tagline: 'منصة بلاغي الذكية للإبلاغ عن الأعطال والصيانة',
       institution: 'إدارة المرافق والعمليات المؤسسية',
     },
     nav: {
@@ -350,7 +350,7 @@ export const translations = {
       badge: 'منصة البلاغات والصيانة المؤسسية',
       title: 'أبلغ عن أعطال المرافق بوضوح، وتابع المعالجة بكفاءة.',
       subtitle:
-        'يربط نظام بَلاغ المستفيدين بفرق الصيانة مباشرة عبر مسار عمل منظم وشفاف — بدءاً من رفع البلاغ فورياً وحتى التحقق من اكتمال الإصلاح.',
+        'يربط نظام بَلاغي المستفيدين بفرق الصيانة مباشرة عبر مسار عمل منظم وشفاف — بدءاً من رفع البلاغ فورياً وحتى التحقق من اكتمال الإصلاح.',
       primaryCta: 'تقديم بلاغ',
       secondaryCta: 'اتصل بنا',
       hlAccountLabel: 'تسجيل الحساب',
@@ -362,7 +362,7 @@ export const translations = {
     },
     howItWorks: {
       eyebrow: 'آلية العمل',
-      title: 'كيف يعمل نظام بَلاغ',
+      title: 'كيف يعمل نظام بَلاغي',
       subtitle:
         'دورة عمل مؤسسية واضحة من أربع مراحل تضمن توثيق كل عطل وتوجيهه ومعالجته بمسؤولية.',
       step1Title: 'تقديم البلاغ',
@@ -449,7 +449,7 @@ export const translations = {
       phoneValue: '+966 11 555 0140',
       addressValue: 'مجمع الإدارة الرئيسي، المبنى رقم 1، جناح المرافق والعمليات',
       hoursValue: 'الأحد – الخميس، 08:00 ص – 04:00 م',
-      rights: 'بوابة بَلاغ للصيانة. جميع الحقوق محفوظة.',
+      rights: 'منصة بلاغي للصيانة. جميع الحقوق محفوظة.',
     },
     reportForm: {
       eyebrow: 'نموذج استقبال البلاغات',
@@ -547,7 +547,7 @@ export const translations = {
       file_too_large: 'يتجاوز حجم الصورة الحد الأقصى المسموح به وهو 5 ميجابايت.',
     },
     admin: {
-      portalTitle: 'إدارة بَلاغ',
+      portalTitle: 'إدارة بلاغي',
       portalSubtitle: 'لوحة عمليات الصيانة والبلاغات',
       loginBadge: 'دخول مقيد',
       loginTitle: 'تسجيل دخول المشرفين',
