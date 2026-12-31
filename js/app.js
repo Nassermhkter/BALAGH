@@ -1,5 +1,5 @@
 
-function initThemeToggle() {
+export function initThemeToggle() {
   const saved = localStorage.getItem('balagh-theme') || 'light';
   document.documentElement.dataset.theme = saved;
   const sync = () => document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
@@ -19,7 +19,7 @@ function initThemeToggle() {
 // BALAGHI | بَلاغي — Core Utilities, Validation, Sanitization, Icons & Shell (ES6+)
 // ============================================================================
 
-import { applyLanguage, getDict, getLanguage, toggleLanguage } from './i18n.js';
+import { applyLanguage, getDict, getLanguage } from './i18n.js';
 
 export const REPORT_CATEGORIES = [
   'electrical',
@@ -367,15 +367,6 @@ export function computeDashboardMetrics(reports, locale = 'en', now = new Date()
 export function initPublicShell(onLanguageChange) {
   initThemeToggle();
   applyLanguage(getLanguage());
-
-  document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      toggleLanguage((newLang) => {
-        renderHomeCategories();
-        if (typeof onLanguageChange === 'function') onLanguageChange(newLang);
-      });
-    });
-  });
 
   const menuBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
