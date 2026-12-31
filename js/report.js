@@ -14,7 +14,6 @@ import {
 } from './app.js';
 import { getDict, getLanguage } from './i18n.js';
 import {
-  createReportAttachmentLink,
   isSupabaseConfigured,
   submitContactMessage,
   submitPublicReport,
@@ -161,11 +160,11 @@ function initReportPage() {
     document.getElementById('conf-description').textContent = receipt.description;
   };
 
-  form.addEventListener('submit', async (e) => {
+  let pendingReportData = null;
+
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
     clearReportErrors();
-
-    const dict = getDict();
     const validation = validateReportPayload({
       full_name: document.getElementById('full_name')?.value,
       phone: document.getElementById('phone')?.value,
@@ -174,98 +173,77 @@ function initReportPage() {
       location: document.getElementById('location')?.value,
       description: document.getElementById('description')?.value,
     });
-
     if (!validation.valid) {
       Object.entries(validation.errors).forEach(([field, errKey]) => setFieldError(field, errKey));
       return;
     }
-
-    if (!isSupabaseConfigured()) {
-      showSubmitAlert('report-submit-alert', dict.reportForm.submitErrorTitle, dict.reportForm.configError);
-      return;
-    }
-
-    const submitText = document.getElementById('submit-report-btn-text');
-    const submitSpinner = document.getElementById('submit-report-spinner');
-    submitBtn.disabled = true;
-    submitSpinner?.classList.remove('hidden');
-
-    try {
-      let imagePath = null;
-
-      if (selectedFile) {
-        if (submitText) submitText.textContent = dict.reportForm.uploadingLabel;
-        progressWrap?.classList.remove('hidden');
-        try {
-          imagePath = await uploadReportAttachment(selectedFile, (pct) => {
-            if (progressFill) progressFill.style.width = `${pct}%`;
-            if (progressPct) progressPct.textContent = `${pct}%`;
-          });
-        } catch {
-          showSubmitAlert(
-            'report-submit-alert',
-            dict.reportForm.submitErrorTitle,
-            dict.reportForm.uploadError,
-          );
-          return;
-        }
-      }
-
-      if (submitText) submitText.textContent = dict.reportForm.submittingLabel;
-      const result = await submitPublicReport({
-        ...validation.data,
-        image_path: imagePath,
-      });
-
-      lastSubmittedReceipt = {
-        ...result,
-        ...validation.data,
-        image_path: imagePath,
-      };
-      renderReceipt(lastSubmittedReceipt);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch {
-      showSubmitAlert(
-        'report-submit-alert',
-        dict.reportForm.submitErrorTitle,
-        dict.reportForm.genericError,
-      );
-    } finally {
-      submitBtn.disabled = false;
-      submitSpinner?.classList.add('hidden');
-      if (submitText) submitText.textContent = getDict().reportForm.submitButton;
-    }
+    pendingReportData = validation.data;
+    form.classList.add('hidden');
+    document.getElementById('report-send-options')?.classList.remove('hidden');
+    window.scrollTo({ top: document.getElementById('report-send-options')?.offsetTop || 0, behavior: 'smooth' });
   });
 
-  document.getElementById('send-whatsapp-btn')?.addEventListener('click', async () => {
-    if (!lastSubmittedReceipt) return;
-    const receipt = lastSubmittedReceipt;
-    const dict = getDict();
-    const category = dict.categories[receipt.category]?.label || receipt.category;
-    let imageLine = 'لا توجد صورة مرفقة';
-    if (receipt.image_path) {
-      try {
-        const imageUrl = await createReportAttachmentLink(receipt.image_path);
-        imageLine = imageUrl ? 'رابط الصورة المرفقة (صالح لمدة 7 أيام): ' + imageUrl : 'تم إرفاق صورة مع البلاغ في النظام';
-      } catch {
-        imageLine = 'الصورة محفوظة مع البلاغ في النظام، ويمكن فتحها من لوحة الإدارة';
-      }
-    }
+  document.getElementById('cancel-report-choice')?.addEventListener('click', () => {
+    pendingReportData = null;
+    document.getElementById('report-send-options')?.classList.add('hidden');
+    form.classList.remove('hidden');
+  });
+
+  document.getElementById('send-report-whatsapp-choice')?.addEventListener('click', () => {
+    if (!pendingReportData) return;
+    const data = pendingReportData;
+    const category = getDict().categories[data.category]?.label || data.category;
     const message = [
       'بلاغ صيانة جديد – منصة بلاغي',
-      'الرقم المرجعي: ' + receipt.reference_number,
-      'اسم المبلّغ: ' + receipt.full_name,
-      'رقم هاتف المبلّغ: ' + receipt.phone,
-      'البريد الإلكتروني: ' + (receipt.email || 'غير مذكور'),
+      'اسم المبلّغ: ' + data.full_name,
+      'رقم هاتف المبلّغ: ' + data.phone,
+      'البريد الإلكتروني: ' + (data.email || 'غير مذكور'),
       'فئة المشكلة: ' + category,
-      'الموقع: ' + receipt.location,
-      'الوصف: ' + receipt.description,
-      'تاريخ التسجيل: ' + formatDateTime(receipt.created_at, getLanguage()),
-      imageLine,
-    ].join('\n');
+      'الموقع: ' + data.location,
+      'الوصف التفصيلي: ' + data.description,
+      'تاريخ تقديم البلاغ: ' + formatDateTime(new Date().toISOString(), 'ar'),
+      selectedFile ? 'الصورة المرفقة: ' + selectedFile.name + ' (يرجى إرفاق الصورة يدوياً داخل محادثة واتساب)' : 'الصورة المرفقة: لا توجد',
+      'تم إرسال هذا البلاغ عبر واتساب، ولم يتم تسجيله في قاعدة بيانات المنصة.',
+    ].join('\\n');
     const url = 'https://wa.me/967776149718?text=' + encodeURIComponent(message);
-    window.open(url, '_blank', 'noopener,noreferrer');
+    window.location.href = url;
   });
+
+  document.getElementById('send-report-admin-choice')?.addEventListener('click', async () => {
+    if (!pendingReportData) return;
+    const dict = getDict();
+    if (!isSupabaseConfigured()) {
+      showSubmitAlert('report-submit-alert', 'قاعدة البيانات غير متصلة', 'إرسال البلاغ إلى الإدارة غير متاح حالياً. يمكنك استخدام واتساب الآن، وسيتم تفعيل هذا الخيار بعد ربط قاعدة البيانات.');
+      document.getElementById('report-send-options')?.classList.add('hidden');
+      form.classList.remove('hidden');
+      return;
+    }
+    const choiceBtn = document.getElementById('send-report-admin-choice');
+    choiceBtn.disabled = true;
+    const submitSpinner = document.getElementById('submit-report-spinner');
+    submitSpinner?.classList.remove('hidden');
+    try {
+      let imagePath = null;
+      if (selectedFile) {
+        progressWrap?.classList.remove('hidden');
+        imagePath = await uploadReportAttachment(selectedFile, (pct) => {
+          if (progressFill) progressFill.style.width = `${pct}%`;
+          if (progressPct) progressPct.textContent = `${pct}%`;
+        });
+      }
+      const result = await submitPublicReport({ ...pendingReportData, image_path: imagePath });
+      lastSubmittedReceipt = { ...result, ...pendingReportData, image_path: imagePath };
+      document.getElementById('report-send-options')?.classList.add('hidden');
+      renderReceipt(lastSubmittedReceipt);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (error) {
+      showSubmitAlert('report-submit-alert', dict.reportForm.submitErrorTitle, error?.message || dict.reportForm.genericError);
+    } finally {
+      choiceBtn.disabled = false;
+      submitSpinner?.classList.add('hidden');
+    }
+  });
+
   document.getElementById('copy-ref-btn')?.addEventListener('click', async () => {
     if (!lastSubmittedReceipt) return;
     try {
