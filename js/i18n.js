@@ -336,7 +336,7 @@ export const translations = {
     brand: {
       name: 'BALAGH',
       arabicName: 'بَلاغي',
-      tagline: 'منصة بلاغي الذكية للإبلاغ عن الأعطال والصيانة',
+      tagline: 'منصة بلاغي',
       institution: 'إدارة المرافق والعمليات المؤسسية',
     },
     nav: {
