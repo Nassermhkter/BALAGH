@@ -204,7 +204,7 @@ function initReportPage() {
       'تاريخ تقديم البلاغ: ' + formatDateTime(new Date().toISOString(), 'ar'),
       selectedFile ? 'الصورة المرفقة: ' + selectedFile.name + ' (يرجى إرفاق الصورة يدوياً داخل محادثة واتساب)' : 'الصورة المرفقة: لا توجد',
       'تم إرسال هذا البلاغ عبر واتساب، ولم يتم تسجيله في قاعدة بيانات المنصة.',
-    ].join('\\n');
+    ].join('\n');
     const url = 'https://wa.me/967776149718?text=' + encodeURIComponent(message);
     window.location.href = url;
   });
