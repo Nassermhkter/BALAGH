@@ -392,6 +392,7 @@ export function initPublicShell(onLanguageChange) {
   }
 
   renderHomeCategories();
+  loadPublicAchievements();
 }
 
 export function renderHomeCategories() {
@@ -416,4 +417,34 @@ export function renderHomeCategories() {
 // Auto-initialize on homepage when loaded directly
 if (typeof document !== 'undefined' && document.body?.dataset.page === 'home') {
   initPublicShell();
+}
+
+
+/** Load only published maintenance achievements for the public homepage. */
+async function loadPublicAchievements() {
+  const container = document.getElementById('public-achievements');
+  if (!container) return;
+  try {
+    const { getSupabaseClient } = await import('./supabase.js');
+    const { data, error } = await getSupabaseClient().from('achievements')
+      .select('title,description,image_url,achievement_date')
+      .eq('published', true).order('achievement_date', { ascending: false });
+    if (error) throw error;
+    if (!data?.length) {
+      container.innerHTML = '<p class="achievements-empty">لا توجد إنجازات منشورة حالياً.</p>';
+      return;
+    }
+    container.innerHTML = data.map((item) => `
+      <article class="achievement-card">
+        <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" loading="lazy">
+        <div class="achievement-card-body">
+          <time datetime="${escapeHtml(item.achievement_date)}">${escapeHtml(item.achievement_date)}</time>
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.description || '')}</p>
+        </div>
+      </article>`).join('');
+  } catch (error) {
+    container.innerHTML = '<p class="achievements-empty">تعذر تحميل الإنجازات حالياً.</p>';
+    console.error('BALAGH achievements:', error);
+  }
 }
