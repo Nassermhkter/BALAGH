@@ -75,12 +75,14 @@ async function initDashboardPage() {
   let allMessages = [];
   let activeTab = 'overview';
   let pendingDeleteReport = null;
+  let allAchievements = [];
 
   const refreshAllViews = () => {
     populateFilterSelects();
     renderOverview();
     renderReportsTable();
     renderMessages();
+    renderAchievements();
   };
 
   initAdminChrome(session.profile, refreshAllViews);
@@ -108,7 +110,7 @@ async function initDashboardPage() {
 
   // Load initial tab from hash if provided (#reports or #messages)
   const hashTab = window.location.hash.replace('#', '');
-  if (['overview', 'reports', 'messages'].includes(hashTab)) {
+  if (['overview', 'reports', 'messages', 'achievements'].includes(hashTab)) {
     switchTab(hashTab);
   }
 
@@ -520,6 +522,109 @@ async function initDashboardPage() {
     });
   }
 
+
+  // --------------------------------------------------------------------------
+  // Achievements management (database + public image bucket)
+  // --------------------------------------------------------------------------
+  const ACHIEVEMENT_BUCKET = 'achievement-images';
+  const achievementForm = document.getElementById('achievement-form');
+  const achievementStatus = document.getElementById('achievement-status');
+
+  function setAchievementStatus(message, isError = false) {
+    if (!achievementStatus) return;
+    achievementStatus.textContent = message;
+    achievementStatus.className = isError ? 'alert alert-danger' : 'alert alert-success';
+    achievementStatus.classList.remove('hidden');
+  }
+
+  function renderAchievements() {
+    const list = document.getElementById('achievements-admin-list');
+    if (!list) return;
+    if (!allAchievements.length) {
+      list.innerHTML = '<p class="achievements-empty">لا توجد إنجازات حتى الآن. أضف أول إنجاز من النموذج أعلاه.</p>';
+      return;
+    }
+    list.innerHTML = allAchievements.map((item) => `
+      <article class="admin-achievement-card">
+        <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.title)}" loading="lazy">
+        <div class="admin-achievement-info">
+          <h3>${escapeHtml(item.title)}</h3>
+          <p>${escapeHtml(item.description || '')}</p>
+          <small>${escapeHtml(item.achievement_date || '')} · ${item.published ? 'منشور' : 'مسودة'}</small>
+          <div class="admin-achievement-actions">
+            <button type="button" class="btn btn-outline btn-sm" data-achievement-toggle="${escapeHtml(item.id)}">${item.published ? 'إلغاء النشر' : 'نشر'}</button>
+            <button type="button" class="btn btn-danger btn-sm" data-achievement-delete="${escapeHtml(item.id)}">حذف</button>
+          </div>
+        </div>
+      </article>`).join('');
+
+    list.querySelectorAll('[data-achievement-toggle]').forEach((button) => button.addEventListener('click', async () => {
+      const item = allAchievements.find((row) => row.id === button.dataset.achievementToggle);
+      if (!item) return;
+      button.disabled = true;
+      const { error } = await supabase.from('achievements').update({ published: !item.published }).eq('id', item.id);
+      button.disabled = false;
+      if (error) return setAchievementStatus('تعذر تحديث حالة النشر: ' + error.message, true);
+      await loadAchievements();
+    }));
+
+    list.querySelectorAll('[data-achievement-delete]').forEach((button) => button.addEventListener('click', async () => {
+      const item = allAchievements.find((row) => row.id === button.dataset.achievementDelete);
+      if (!item || !window.confirm('هل تريد حذف هذا الإنجاز وصورته نهائياً؟')) return;
+      button.disabled = true;
+      const { error } = await supabase.from('achievements').delete().eq('id', item.id);
+      if (error) { button.disabled = false; return setAchievementStatus('تعذر حذف الإنجاز: ' + error.message, true); }
+      await supabase.storage.from(ACHIEVEMENT_BUCKET).remove([item.image_path]);
+      await loadAchievements();
+      setAchievementStatus('تم حذف الإنجاز.');
+    }));
+  }
+
+  async function loadAchievements() {
+    const { data, error } = await supabase.from('achievements')
+      .select('id,title,description,image_path,image_url,achievement_date,published,created_at')
+      .order('achievement_date', { ascending: false }).order('created_at', { ascending: false });
+    if (error) throw error;
+    allAchievements = data || [];
+    renderAchievements();
+  }
+
+  achievementForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submit = achievementForm.querySelector('[type="submit"]');
+    const file = document.getElementById('achievement-image')?.files?.[0];
+    const title = document.getElementById('achievement-title')?.value.trim();
+    const description = document.getElementById('achievement-description')?.value.trim() || '';
+    const date = document.getElementById('achievement-date')?.value;
+    const published = document.getElementById('achievement-published')?.checked || false;
+    if (!file || !title || !date) return setAchievementStatus('أدخل العنوان والتاريخ واختر صورة.', true);
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      return setAchievementStatus('الصورة يجب أن تكون JPG أو PNG أو WEBP وبحجم لا يتجاوز 5 MB.', true);
+    }
+    submit.disabled = true;
+    setAchievementStatus('جارٍ رفع الصورة وحفظ الإنجاز…');
+    let imagePath = '';
+    try {
+      const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+      imagePath = `achievements/${crypto.randomUUID()}/${Date.now()}.${ext}`;
+      const { error: uploadError } = await supabase.storage.from(ACHIEVEMENT_BUCKET).upload(imagePath, file, { contentType: file.type, upsert: false });
+      if (uploadError) throw uploadError;
+      const imageUrl = supabase.storage.from(ACHIEVEMENT_BUCKET).getPublicUrl(imagePath).data.publicUrl;
+      const { error } = await supabase.from('achievements').insert({
+        title, description, image_path: imagePath, image_url: imageUrl,
+        achievement_date: date, published, created_by: session.user.id
+      });
+      if (error) throw error;
+      achievementForm.reset();
+      await loadAchievements();
+      setAchievementStatus('تم حفظ الإنجاز بنجاح.');
+    } catch (error) {
+      if (imagePath) await supabase.storage.from(ACHIEVEMENT_BUCKET).remove([imagePath]);
+      setAchievementStatus('تعذر حفظ الإنجاز: ' + (error.message || 'خطأ غير معروف'), true);
+    } finally { submit.disabled = false; }
+  });
+
+
   async function loadDashboardData() {
     const loader = document.getElementById('dashboard-loader');
     const errorBox = document.getElementById('dashboard-error');
@@ -537,6 +642,7 @@ async function initDashboardPage() {
 
       allReports = reportsRes.data || [];
       allMessages = messagesRes.data || [];
+      await loadAchievements();
       refreshAllViews();
     } catch {
       const msgEl = document.getElementById('dashboard-error-msg');
