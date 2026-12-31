@@ -1,3 +1,19 @@
+function initAdminTheme() {
+  const saved = localStorage.getItem('balagh-theme') || 'light';
+  document.documentElement.dataset.theme = saved;
+  const sync = () => document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.textContent = document.documentElement.dataset.theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
+    button.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'));
+  });
+  sync();
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => button.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('balagh-theme', next);
+    sync();
+  }));
+}
+
 // ============================================================================
 // BALAGH | بَلاغ — Dashboard Analytics, Reports Table, CSV Export & Messages
 // ============================================================================
@@ -21,6 +37,7 @@ import { getSupabaseClient } from './supabase.js';
 const BUCKET_NAME = 'report-attachments';
 
 function initAdminChrome(profile, onLangChange) {
+  initAdminTheme();
   applyLanguage(getLanguage());
 
   const nameEl = document.getElementById('admin-profile-name');
