@@ -1,5 +1,5 @@
 // ============================================================================
-// BALAGH | بَلاغ — Administrator Authentication & RBAC Guard (ES6+)
+// BALAGHI | بَلاغي — Administrator Authentication & RBAC Guard (ES6+)
 // Enforces database-backed `profiles.role = 'admin'` with no public signup.
 // ============================================================================
 
