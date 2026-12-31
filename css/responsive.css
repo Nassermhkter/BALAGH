@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BALAGH | بَلاغ — Responsive Layout Rules (CSS3)
+   BALAGHI | منصة بلاغي — Responsive Layout Rules (CSS3)
    Breakpoints: Tablet (<= 1024px) & Mobile (<= 768px)
    ========================================================================== */
 
@@ -141,4 +141,24 @@
   .mobile-report-card:last-child {
     border-bottom: 0;
   }
+}
+
+
+/* Brand header refinement for compact phones */
+@media (max-width: 520px) {
+  .header-inner { gap: .45rem; min-height: 4.1rem; }
+  .brand-link { gap: .45rem; min-width: 0; }
+  .brand-mark { width: 2.25rem; height: 2.25rem; flex: 0 0 2.25rem; }
+  .brand-text { min-width: 0; }
+  .brand-names { gap: .25rem; font-size: clamp(.78rem, 3.6vw, .98rem); white-space: nowrap; }
+  .brand-name-ar { font-size: .9em; }
+  .brand-sub { display: none; }
+  .mobile-controls { gap: .35rem; flex: 0 0 auto; }
+  .mobile-controls .btn { padding-inline: .65rem; min-height: 2.5rem; }
+}
+
+@media (max-width: 380px) {
+  .brand-mark { width: 2rem; height: 2rem; flex-basis: 2rem; }
+  .brand-names { font-size: .76rem; }
+  .mobile-controls .btn { padding-inline: .5rem; font-size: .78rem; }
 }
