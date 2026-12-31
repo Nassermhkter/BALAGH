@@ -263,6 +263,15 @@
                   </button>
                 </div>
               </form>
+              <section id="report-send-options" class="hidden" aria-live="polite" style="margin-top:1.25rem">
+                <h2 class="card-title">اختر طريقة إرسال البلاغ</h2>
+                <p class="section-subtitle" style="margin:.5rem 0 1rem">بيانات النموذج جاهزة. اختر إرسالها مباشرة عبر واتساب دون حفظها في المنصة، أو تسجيلها لدى الإدارة لمتابعتها من لوحة التحكم.</p>
+                <div class="report-send-options-grid">
+                  <button type="button" id="send-report-whatsapp-choice" class="btn btn-primary report-send-option whatsapp-option">إرسال عبر واتساب</button>
+                  <button type="button" id="send-report-admin-choice" class="btn btn-primary report-send-option">إرسال إلى إدارة المنصة</button>
+                  <button type="button" id="cancel-report-choice" class="btn btn-outline report-send-cancel">العودة لتعديل البيانات</button>
+                </div>
+              </section>
             </div>
           </div>
         </section>
@@ -331,7 +340,7 @@
               </div>
 
               <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 0.75rem">
-                <button type="button" id="send-whatsapp-btn" class="btn btn-primary" style="background:#16A34A;border-color:#16A34A">إرسال تفاصيل البلاغ عبر واتساب</button>
+                
                 <button type="button" id="submit-another-btn" class="btn btn-primary" data-i18n="reportForm.submitAnother">
                   تقديم بلاغ آخر
                 </button>
