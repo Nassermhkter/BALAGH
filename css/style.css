@@ -1631,3 +1631,21 @@ textarea.form-control {
 :root[data-theme="dark"] .hero-subtitle { color:#dbe5f2 !important; }
 :root[data-theme="dark"] .hero-panel { background:rgba(15,23,42,.58); border-color:rgba(255,255,255,.2); }
 :root[data-theme="dark"] .hero-highlight-row { background:rgba(15,23,42,.62); }
+
+
+/* Report delivery choices and unified theme controls */
+.report-send-options-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.report-send-option{min-height:3.4rem;white-space:normal}
+.report-send-option.whatsapp-option{background:#16a34a;border-color:#16a34a;color:#fff}
+.report-send-option.whatsapp-option:hover{background:#15803d;border-color:#15803d}
+.report-send-cancel{grid-column:1/-1}
+.theme-toggle-mobile{white-space:nowrap}
+:root[data-theme="dark"] .hero{background:linear-gradient(135deg,#14263f 0%,#1e3658 60%,#0d1b2e 100%) !important;color:#fff !important}
+:root[data-theme="dark"] .hero-title{color:#fff !important}
+:root[data-theme="dark"] .hero-subtitle{color:#dbe5f2 !important}
+:root[data-theme="dark"] .hero-panel{background:rgba(15,23,42,.78) !important;border-color:rgba(255,255,255,.18)}
+:root[data-theme="dark"] .hero-highlight-row{background:rgba(15,23,42,.72) !important}
+:root[data-theme="dark"] .hero-highlight-label,:root[data-theme="dark"] .hero-highlight-value{color:#e5edf8 !important}
+:root[data-theme="dark"] .section-title,:root[data-theme="dark"] .card-title,:root[data-theme="dark"] .eyebrow,:root[data-theme="dark"] .section-subtitle{color:#eaf1fb}
+:root[data-theme="dark"] .brand-name-ar{color:#60a5fa}
+@media(max-width:760px){.report-send-options-grid{grid-template-columns:1fr}.report-send-cancel{grid-column:auto}.mobile-controls .theme-toggle-mobile{display:inline-flex;align-items:center;justify-content:center;padding-inline:.55rem;font-size:.75rem;min-height:2.4rem}}
