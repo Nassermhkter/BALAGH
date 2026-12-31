@@ -14,6 +14,7 @@ import {
 } from './app.js';
 import { getDict, getLanguage } from './i18n.js';
 import {
+  createReportAttachmentLink,
   isSupabaseConfigured,
   submitContactMessage,
   submitPublicReport,
@@ -235,6 +236,35 @@ function initReportPage() {
     }
   });
 
+  document.getElementById('send-whatsapp-btn')?.addEventListener('click', async () => {
+    if (!lastSubmittedReceipt) return;
+    const receipt = lastSubmittedReceipt;
+    const dict = getDict();
+    const category = dict.categories[receipt.category]?.label || receipt.category;
+    let imageLine = 'لا توجد صورة مرفقة';
+    if (receipt.image_path) {
+      try {
+        const imageUrl = await createReportAttachmentLink(receipt.image_path);
+        imageLine = imageUrl ? 'رابط الصورة المرفقة (صالح لمدة 7 أيام): ' + imageUrl : 'تم إرفاق صورة مع البلاغ في النظام';
+      } catch {
+        imageLine = 'الصورة محفوظة مع البلاغ في النظام، ويمكن فتحها من لوحة الإدارة';
+      }
+    }
+    const message = [
+      'بلاغ صيانة جديد – منصة بلاغي',
+      'الرقم المرجعي: ' + receipt.reference_number,
+      'اسم المبلّغ: ' + receipt.full_name,
+      'رقم هاتف المبلّغ: ' + receipt.phone,
+      'البريد الإلكتروني: ' + (receipt.email || 'غير مذكور'),
+      'فئة المشكلة: ' + category,
+      'الموقع: ' + receipt.location,
+      'الوصف: ' + receipt.description,
+      'تاريخ التسجيل: ' + formatDateTime(receipt.created_at, getLanguage()),
+      imageLine,
+    ].join('\\n');
+    const url = 'https://wa.me/967776149718?text=' + encodeURIComponent(message);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
   document.getElementById('copy-ref-btn')?.addEventListener('click', async () => {
     if (!lastSubmittedReceipt) return;
     try {
