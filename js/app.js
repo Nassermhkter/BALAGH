@@ -16,7 +16,7 @@ function initThemeToggle() {
 }
 
 // ============================================================================
-// BALAGH | بَلاغ — Core Utilities, Validation, Sanitization, Icons & Shell (ES6+)
+// BALAGHI | بَلاغي — Core Utilities, Validation, Sanitization, Icons & Shell (ES6+)
 // ============================================================================
 
 import { applyLanguage, getDict, getLanguage, toggleLanguage } from './i18n.js';
@@ -445,6 +445,6 @@ async function loadPublicAchievements() {
       </article>`).join('');
   } catch (error) {
     container.innerHTML = '<p class="achievements-empty">تعذر تحميل الإنجازات حالياً.</p>';
-    console.error('BALAGH achievements:', error);
+    console.error('BALAGHI achievements:', error);
   }
 }
