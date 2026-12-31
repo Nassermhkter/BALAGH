@@ -1495,3 +1495,53 @@ textarea.form-control {
     display: none !important;
   }
 }
+
+
+/* BALAGH theme system */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0b1220;
+  --color-surface: #111c2e;
+  --color-text: #e5edf8;
+  --color-text-muted: #a8b6c9;
+  --color-border: #29384d;
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .form-control,
+:root[data-theme="dark"] .form-select,
+:root[data-theme="dark"] .mobile-drawer,
+:root[data-theme="dark"] .admin-content {
+  background-color: #0b1220;
+  color: #e5edf8;
+}
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] .form-control,
+:root[data-theme="dark"] .mobile-drawer {
+  border-color: #29384d;
+}
+:root[data-theme="dark"] .section,
+:root[data-theme="dark"] .site-footer,
+:root[data-theme="dark"] .table-wrap,
+:root[data-theme="dark"] .data-table tbody tr:hover {
+  background-color: #111c2e;
+  color: #e5edf8;
+}
+:root[data-theme="dark"] .form-control,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  background: #111c2e;
+  color: #e5edf8;
+}
+.achievements-section { padding: 3.5rem 0; background: var(--color-surface, #f8fafc); }
+.achievements-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; }
+.achievement-card { overflow:hidden; border:1px solid var(--color-border); border-radius:1rem; background:var(--color-card,#fff); }
+.achievement-card img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
+.achievement-card-body { padding:1rem; }
+.achievement-card h3 { margin:0 0 .35rem; font-size:1rem; }
+.achievement-card p { margin:0; color:var(--color-text-muted); font-size:.875rem; }
+.achievements-empty { grid-column:1/-1; padding:2rem; text-align:center; color:var(--color-text-muted); }
+@media(max-width:760px) { .achievements-grid { grid-template-columns:1fr; } }
