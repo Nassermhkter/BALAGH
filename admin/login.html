@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BALAGH | بَلاغ — Admin Sign In</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="admin-login" class="login-page">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding-inline: 0">
+      <a href="../index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path
+              d="M7 9.5C7 8.119 8.119 7 9.5 7H22.5C23.881 7 25 8.119 25 9.5V19.5C25 20.881 23.881 22 22.5 22H14.5L9 26.5V22H9.5C8.119 22 7 20.881 7 19.5V9.5Z"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <path d="M12 13H20M12 16.5H17" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <span class="brand-mark-dot"></span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-names">
+            <span class="brand-name-en">BALAGH</span>
+            <span class="brand-name-sep">|</span>
+            <span class="brand-name-ar">بَلاغ</span>
+          </span>
+        </span>
+      </a>
+      <button type="button" class="btn btn-outline btn-sm" data-lang-toggle data-i18n="nav.switchLanguage">
+        English
+      </button>
+    </div>
+
+    <main style="margin-block: 2rem">
+      <div class="card login-card">
+        <div class="login-card-header">
+          <span
+            style="display: inline-block; border-radius: 999px; background: rgba(255,255,255,0.12); padding: 0.25rem 0.75rem; font-size: 0.75rem; font-weight: 700; color: var(--color-accent); margin-bottom: 0.75rem"
+            data-i18n="admin.loginBadge"
+          >
+            دخول مقيد
+          </span>
+          <h1 style="font-size: 1.4rem; font-weight: 800; color: #fff" data-i18n="admin.loginTitle">
+            تسجيل دخول المشرفين
+          </h1>
+          <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.4rem" data-i18n="admin.loginSubtitle">
+            سجّل الدخول بحساب المشرف المعتمد. التسجيل العام لحسابات الإدارة غير متاح.
+          </p>
+        </div>
+
+        <div class="card-body">
+          <div id="login-alert" class="alert alert-danger hidden" role="alert" style="margin-bottom: 1.25rem">
+            <p id="login-alert-msg"></p>
+          </div>
+
+          <form id="admin-login-form" novalidate style="display: flex; flex-direction: column; gap: 1.1rem">
+            <div class="form-group">
+              <label class="form-label" for="admin_email" data-i18n="admin.emailLabel">
+                البريد الإلكتروني للمشرف
+              </label>
+              <input
+                id="admin_email"
+                type="email"
+                dir="ltr"
+                autocomplete="email"
+                class="form-control"
+                placeholder="admin@balagh.org"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="admin_password" data-i18n="admin.passwordLabel">
+                كلمة المرور
+              </label>
+              <input
+                id="admin_password"
+                type="password"
+                dir="ltr"
+                autocomplete="current-password"
+                class="form-control"
+                required
+              />
+            </div>
+
+            <button type="submit" id="login-submit-btn" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 0.35rem">
+              <span id="login-spinner" class="spinner hidden" style="border-top-color: #fff; border-color: rgba(255,255,255,0.3)"></span>
+              <span id="login-submit-text" data-i18n="admin.signInBtn">الدخول إلى لوحة التحكم</span>
+            </button>
+          </form>
+
+          <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--color-border); text-align: center">
+            <a href="../index.html" style="font-size: 0.82rem; font-weight: 600; color: var(--color-text-subtle)" data-i18n="admin.backToSite">
+              العودة إلى البوابة العامة
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <p style="text-align: center; font-size: 0.78rem; color: var(--color-text-subtle)" data-i18n="brand.institution">
+      إدارة المرافق والعمليات المؤسسية
+    </p>
+
+    <script src="../js/config.js" onerror="window.BALAGH_CONFIG=window.BALAGH_CONFIG||{}"></script>
+    <script type="module" src="../js/auth.js"></script>
+  </body>
+</html>

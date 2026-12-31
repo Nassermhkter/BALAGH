@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BALAGH | بَلاغ — Smart Maintenance &amp; Issue Reporting Portal"
+    />
+    <title>BALAGH | بَلاغ — Smart Maintenance &amp; Issue Reporting</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body data-page="home">
+    <!-- Sticky Header -->
+    <header class="site-header no-print">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+              <path
+                d="M7 9.5C7 8.119 8.119 7 9.5 7H22.5C23.881 7 25 8.119 25 9.5V19.5C25 20.881 23.881 22 22.5 22H14.5L9 26.5V22H9.5C8.119 22 7 20.881 7 19.5V9.5Z"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12 13H20M12 16.5H17"
+                stroke="#60A5FA"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span class="brand-mark-dot"></span>
+          </span>
+          <span class="brand-text">
+            <span class="brand-names">
+              <span class="brand-name-en">BALAGH</span>
+              <span class="brand-name-sep">|</span>
+              <span class="brand-name-ar">بَلاغ</span>
+            </span>
+            <span class="brand-sub" data-i18n="brand.tagline">
+              بوابة الصيانة الذكية والإبلاغ عن الأعطال
+            </span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="nav-link active" data-i18n="nav.home">الرئيسية</a>
+          <a href="report.html" class="nav-link" data-i18n="nav.submitReport">تقديم بلاغ</a>
+          <a href="contact.html" class="nav-link" data-i18n="nav.contact">اتصل بنا</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="btn btn-outline btn-sm"
+            data-lang-toggle
+            data-i18n="nav.switchLanguage"
+          >
+            English
+          </button>
+          <a href="admin/login.html" class="btn btn-outline btn-sm" data-i18n="nav.adminPortal">
+            بوابة الإدارة
+          </a>
+          <a href="report.html" class="btn btn-primary btn-sm" data-i18n="nav.submitReport">
+            تقديم بلاغ
+          </a>
+        </div>
+
+        <div class="mobile-controls">
+          <button
+            type="button"
+            class="btn btn-outline btn-sm"
+            data-lang-toggle
+            data-i18n="nav.switchLanguage"
+          >
+            English
+          </button>
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="btn btn-ghost btn-icon"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <a href="index.html" class="nav-link active" data-i18n="nav.home">الرئيسية</a>
+        <a href="report.html" class="nav-link" data-i18n="nav.submitReport">تقديم بلاغ</a>
+        <a href="contact.html" class="nav-link" data-i18n="nav.contact">اتصل بنا</a>
+        <a href="report.html" class="btn btn-primary" data-i18n="nav.submitReport">تقديم بلاغ</a>
+        <a href="admin/login.html" class="btn btn-outline" data-i18n="nav.adminPortal">
+          بوابة الإدارة
+        </a>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-badge">
+              <span class="hero-badge-dot"></span>
+              <span data-i18n="hero.badge">منصة البلاغات والصيانة المؤسسية</span>
+            </div>
+            <h1 class="hero-title" data-i18n="hero.title">
+              أبلغ عن أعطال المرافق بوضوح، وتابع المعالجة بكفاءة.
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              يربط نظام بَلاغ المستفيدين بفرق الصيانة مباشرة عبر مسار عمل منظم وشفاف — بدءاً من رفع البلاغ فورياً وحتى التحقق من اكتمال الإصلاح.
+            </p>
+            <div class="hero-actions">
+              <a href="report.html" class="btn btn-accent btn-lg" data-i18n="hero.primaryCta">
+                تقديم بلاغ
+              </a>
+              <a href="contact.html" class="btn btn-outline-light btn-lg" data-i18n="hero.secondaryCta">
+                اتصل بنا
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-panel">
+            <div class="hero-panel-header">
+              <div>
+                <p class="hero-panel-eyebrow">BALAGH | بَلاغ</p>
+                <p class="hero-panel-title" data-i18n="brand.institution">
+                  إدارة المرافق والعمليات المؤسسية
+                </p>
+              </div>
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#F59E0B" stroke-width="2" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <dl class="hero-highlights">
+              <div class="hero-highlight-row">
+                <dt class="hero-highlight-label" data-i18n="hero.hlAccountLabel">تسجيل الحساب</dt>
+                <dd class="hero-highlight-value" data-i18n="hero.hlAccountValue">غير مطلوب للمبلّغين</dd>
+              </div>
+              <div class="hero-highlight-row">
+                <dt class="hero-highlight-label" data-i18n="hero.hlTrackingLabel">المتابعة</dt>
+                <dd class="hero-highlight-value" data-i18n="hero.hlTrackingValue">رقم مرجعي فريد</dd>
+              </div>
+              <div class="hero-highlight-row">
+                <dt class="hero-highlight-label" data-i18n="hero.hlCoverageLabel">التغطية</dt>
+                <dd class="hero-highlight-value" data-i18n="hero.hlCoverageValue">9 فئات صيانة معتمدة</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow" data-i18n="howItWorks.eyebrow">آلية العمل</p>
+            <h2 class="section-title" data-i18n="howItWorks.title">كيف يعمل نظام بَلاغ</h2>
+            <p class="section-subtitle" data-i18n="howItWorks.subtitle">
+              دورة عمل مؤسسية واضحة من أربع مراحل تضمن توثيق كل عطل وتوجيهه ومعالجته بمسؤولية.
+            </p>
+          </div>
+
+          <div class="grid-4">
+            <article class="card step-card">
+              <div class="card-body">
+                <div class="step-top">
+                  <span class="step-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="8" y="2" width="8" height="4" rx="1" />
+                      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                      <path d="M12 11h4M12 16h4M8 11h.01M8 16h.01" />
+                    </svg>
+                  </span>
+                  <span class="step-number">01</span>
+                </div>
+                <h3 class="step-title" data-i18n="howItWorks.step1Title">تقديم البلاغ</h3>
+                <p class="step-desc" data-i18n="howItWorks.step1Desc">
+                  أكمل نموذج البلاغ بتحديد الموقع الدقيق والفئة والوصف مع إمكانية إرفاق صورة — دون الحاجة لتسجيل الدخول.
+                </p>
+              </div>
+            </article>
+
+            <article class="card step-card">
+              <div class="card-body">
+                <div class="step-top">
+                  <span class="step-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <path d="m9 15 2 2 4-4" />
+                    </svg>
+                  </span>
+                  <span class="step-number">02</span>
+                </div>
+                <h3 class="step-title" data-i18n="howItWorks.step2Title">استلام الرقم المرجعي</h3>
+                <p class="step-desc" data-i18n="howItWorks.step2Desc">
+                  يُنشئ النظام فوراً رقماً مرجعياً فريداً وتاريخ تقديم رسمي لأغراض التوثيق والمتابعة.
+                </p>
+              </div>
+            </article>
+
+            <article class="card step-card">
+              <div class="card-body">
+                <div class="step-top">
+                  <span class="step-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <polyline points="16 11 18 13 22 9" />
+                    </svg>
+                  </span>
+                  <span class="step-number">03</span>
+                </div>
+                <h3 class="step-title" data-i18n="howItWorks.step3Title">المراجعة والتوجيه</h3>
+                <p class="step-desc" data-i18n="howItWorks.step3Desc">
+                  يراجع المشرفون البلاغ ويعاينون الصور المرفقة بشكل آمن، ثم يُسند البلاغ إلى الفريق الفني المختص.
+                </p>
+              </div>
+            </article>
+
+            <article class="card step-card">
+              <div class="card-body">
+                <div class="step-top">
+                  <span class="step-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </span>
+                  <span class="step-number">04</span>
+                </div>
+                <h3 class="step-title" data-i18n="howItWorks.step4Title">التنفيذ والإغلاق</h3>
+                <p class="step-desc" data-i18n="howItWorks.step4Desc">
+                  يتم توثيق كل تغيير في الحالة أو إجراء إداري في سجل نشاط متكامل حتى اعتماد الحل النهائي.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reporting Categories -->
+      <section class="section section-surface">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header">
+              <p class="eyebrow" data-i18n="categoriesSection.eyebrow">نطاق الخدمات</p>
+              <h2 class="section-title" data-i18n="categoriesSection.title">فئات بلاغات الصيانة</h2>
+              <p class="section-subtitle" data-i18n="categoriesSection.subtitle">
+                اختر الفئة الأنسب لطبيعة العطل لتتمكن فرق التشغيل من توجيه المختص المناسب مباشرة.
+              </p>
+            </div>
+            <a href="report.html" class="btn btn-navy" data-i18n="hero.primaryCta">تقديم بلاغ</a>
+          </div>
+
+          <div id="home-categories-grid" class="grid-3"></div>
+        </div>
+      </section>
+
+      <!-- Process Standards -->
+      <section class="section section-grid-bg">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow" data-i18n="processInfo.eyebrow">معايير الخدمة</p>
+            <h2 class="section-title" data-i18n="processInfo.title">استقبال منظم وحوكمة موثوقة</h2>
+            <p class="section-subtitle" data-i18n="processInfo.subtitle">
+              مصمم للعمل التشغيلي اليومي الموثوق مع خصوصية صارمة للبيانات وتتبع دقيق لتغيرات الحالة.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-body">
+                <div class="accent-bar"></div>
+                <h3 class="step-title" data-i18n="processInfo.card1Title">حفظ آمن للمرفقات</h3>
+                <p class="step-desc" data-i18n="processInfo.card1Desc">
+                  تُخزن الصور المرفوعة في مستودع خاص محمي، ولا يصل إليها سوى المشرفين المخولين عبر روابط موقعة ومؤقتة.
+                </p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-body">
+                <div class="accent-bar"></div>
+                <h3 class="step-title" data-i18n="processInfo.card2Title">سجل تدقيق متكامل</h3>
+                <p class="step-desc" data-i18n="processInfo.card2Desc">
+                  يُسجل كل تغيير في الحالة أو تعيين فني أو ملاحظة إدارية بالوقت والمستخدم لضمان الرقابة التشغيلية.
+                </p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-body">
+                <div class="accent-bar"></div>
+                <h3 class="step-title" data-i18n="processInfo.card3Title">وصول مباشر للجميع</h3>
+                <p class="step-desc" data-i18n="processInfo.card3Desc">
+                  يمكن للطلبة والموظفين والزوار الإبلاغ عن الأعطال الطارئة أو الدورية خلال أقل من دقيقتين من أي جهاز.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer no-print">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand-link brand-link--inverted">
+              <span class="brand-mark brand-mark--inverted" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+                  <path
+                    d="M7 9.5C7 8.119 8.119 7 9.5 7H22.5C23.881 7 25 8.119 25 9.5V19.5C25 20.881 23.881 22 22.5 22H14.5L9 26.5V22H9.5C8.119 22 7 20.881 7 19.5V9.5Z"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M12 13H20M12 16.5H17"
+                    stroke="#60A5FA"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-names">
+                  <span class="brand-name-en">BALAGH</span>
+                  <span class="brand-name-sep">|</span>
+                  <span class="brand-name-ar">بَلاغ</span>
+                </span>
+                <span class="brand-sub" data-i18n="brand.tagline">
+                  بوابة الصيانة الذكية والإبلاغ عن الأعطال
+                </span>
+              </span>
+            </a>
+            <p class="footer-desc" data-i18n="footer.description">
+              بوابة مؤسسية موحدة للإبلاغ عن مشاكل الصيانة ومتابعة أعمال المرافق بوضوح وموثوقية.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="footer-heading" data-i18n="footer.quickLinks">روابط البوابة</h2>
+            <ul class="footer-list">
+              <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+              <li><a href="report.html" data-i18n="nav.submitReport">تقديم بلاغ</a></li>
+              <li><a href="contact.html" data-i18n="nav.contact">اتصل بنا</a></li>
+              <li><a href="admin/login.html" data-i18n="nav.adminPortal">بوابة الإدارة</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading" data-i18n="footer.contactTitle">مكتب إدارة المرافق</h2>
+            <ul class="footer-list">
+              <li class="footer-contact-item">
+                <span class="footer-contact-icon" aria-hidden="true">✉</span>
+                <a href="mailto:facilities@balagh.org" dir="ltr">facilities@balagh.org</a>
+              </li>
+              <li class="footer-contact-item">
+                <span class="footer-contact-icon" aria-hidden="true">☎</span>
+                <a href="tel:+966115550140" dir="ltr">+966 11 555 0140</a>
+              </li>
+              <li class="footer-contact-item">
+                <span class="footer-contact-icon" aria-hidden="true">⌖</span>
+                <span data-i18n="footer.addressValue">
+                  مجمع الإدارة الرئيسي، المبنى رقم 1، جناح المرافق والعمليات
+                </span>
+              </li>
+              <li class="footer-contact-item">
+                <span class="footer-contact-icon" aria-hidden="true">◷</span>
+                <span data-i18n="footer.hoursValue">الأحد – الخميس، 08:00 ص – 04:00 م</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            © <span id="footer-year">2027</span>
+            <span data-i18n="footer.rights">بوابة بَلاغ للصيانة. جميع الحقوق محفوظة.</span>
+          </p>
+          <p data-i18n="brand.institution">إدارة المرافق والعمليات المؤسسية</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/config.js" onerror="window.BALAGH_CONFIG=window.BALAGH_CONFIG||{}"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

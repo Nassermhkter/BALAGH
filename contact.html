@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="BALAGH | بَلاغ — Contact Facilities Management" />
+    <title>BALAGH | بَلاغ — Contact Us</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body data-page="contact">
+    <header class="site-header no-print">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+              <path
+                d="M7 9.5C7 8.119 8.119 7 9.5 7H22.5C23.881 7 25 8.119 25 9.5V19.5C25 20.881 23.881 22 22.5 22H14.5L9 26.5V22H9.5C8.119 22 7 20.881 7 19.5V9.5Z"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+              />
+              <path d="M12 13H20M12 16.5H17" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span class="brand-mark-dot"></span>
+          </span>
+          <span class="brand-text">
+            <span class="brand-names">
+              <span class="brand-name-en">BALAGH</span>
+              <span class="brand-name-sep">|</span>
+              <span class="brand-name-ar">بَلاغ</span>
+            </span>
+            <span class="brand-sub" data-i18n="brand.tagline">بوابة الصيانة الذكية والإبلاغ عن الأعطال</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="nav-link" data-i18n="nav.home">الرئيسية</a>
+          <a href="report.html" class="nav-link" data-i18n="nav.submitReport">تقديم بلاغ</a>
+          <a href="contact.html" class="nav-link active" data-i18n="nav.contact">اتصل بنا</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-outline btn-sm" data-lang-toggle data-i18n="nav.switchLanguage">
+            English
+          </button>
+          <a href="admin/login.html" class="btn btn-outline btn-sm" data-i18n="nav.adminPortal">بوابة الإدارة</a>
+          <a href="report.html" class="btn btn-primary btn-sm" data-i18n="nav.submitReport">تقديم بلاغ</a>
+        </div>
+
+        <div class="mobile-controls">
+          <button type="button" class="btn btn-outline btn-sm" data-lang-toggle data-i18n="nav.switchLanguage">
+            English
+          </button>
+          <button type="button" id="mobile-menu-toggle" class="btn btn-ghost btn-icon" aria-expanded="false" aria-label="Menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <a href="index.html" class="nav-link" data-i18n="nav.home">الرئيسية</a>
+        <a href="report.html" class="nav-link" data-i18n="nav.submitReport">تقديم بلاغ</a>
+        <a href="contact.html" class="nav-link active" data-i18n="nav.contact">اتصل بنا</a>
+        <a href="report.html" class="btn btn-primary" data-i18n="nav.submitReport">تقديم بلاغ</a>
+        <a href="admin/login.html" class="btn btn-outline" data-i18n="nav.adminPortal">بوابة الإدارة</a>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="container page-shell">
+        <div class="section-header" style="margin-bottom: 2rem">
+          <p class="eyebrow" data-i18n="contactPage.eyebrow">الدعم والاستفسارات</p>
+          <h1 class="section-title" data-i18n="contactPage.title">تواصل مع إدارة المرافق</h1>
+          <p class="section-subtitle" data-i18n="contactPage.subtitle">
+            هل لديك استفسار عام أو طلب تنسيق عاجل أو ملاحظة حول خدمات المرافق؟ تواصل مع فريقنا مباشرة.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div style="display: flex; flex-direction: column; gap: 1.25rem">
+            <div class="card contact-info-card">
+              <div class="card-header" style="border-color: rgba(255,255,255,0.12)">
+                <h2 class="card-title" data-i18n="contactPage.infoTitle">قنوات التواصل المباشر</h2>
+              </div>
+              <div class="card-body" style="display: flex; flex-direction: column; gap: 1.15rem; font-size: 0.9rem">
+                <div>
+                  <p style="font-size: 0.75rem; color: #cbd5e1" data-i18n="footer.emailLabel">البريد الإلكتروني</p>
+                  <a href="mailto:facilities@balagh.org" dir="ltr" style="font-weight: 700; color: #fff">facilities@balagh.org</a>
+                </div>
+                <div>
+                  <p style="font-size: 0.75rem; color: #cbd5e1" data-i18n="footer.phoneLabel">الهاتف</p>
+                  <a href="tel:+966115550140" dir="ltr" style="font-weight: 700; color: #fff">+966 11 555 0140</a>
+                </div>
+                <div>
+                  <p style="font-size: 0.75rem; color: #cbd5e1" data-i18n="footer.addressLabel">العنوان</p>
+                  <p data-i18n="footer.addressValue">مجمع الإدارة الرئيسي، المبنى رقم 1، جناح المرافق والعمليات</p>
+                </div>
+                <div>
+                  <p style="font-size: 0.75rem; color: #cbd5e1" data-i18n="contactPage.hoursLabel">ساعات العمل</p>
+                  <p data-i18n="footer.hoursValue">الأحد – الخميس، 08:00 ص – 04:00 م</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-warning">
+              <div>
+                <strong data-i18n="contactPage.emergencyTitle">تنبيه للحالات الطارئة</strong>
+                <p style="margin-top: 0.25rem; line-height: 1.6" data-i18n="contactPage.emergencyBody">
+                  في حالات المخاطر الكهربائية النشطة أو تسربات المياه الكبيرة أو مخاطر السلامة الفورية، يرجى الاتصال بالخط الساخن للمرافق مباشرة إضافةً إلى رفع البلاغ.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="contactPage.formTitle">إرسال رسالة</h2>
+                <p style="font-size: 0.85rem; color: var(--color-text-subtle)" data-i18n="contactPage.formSubtitle">
+                  يرد المكتب الإداري على الاستفسارات خلال ساعات العمل الرسمية.
+                </p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="contact-submit-alert" class="alert alert-danger hidden" role="alert" style="margin-bottom: 1.25rem">
+                <div>
+                  <strong data-alert-title></strong>
+                  <p data-alert-msg style="margin-top: 0.2rem"></p>
+                </div>
+              </div>
+
+              <div id="contact-success-box" class="alert alert-success hidden" style="flex-direction: column; gap: 0.9rem">
+                <div>
+                  <strong data-i18n="contactPage.successTitle">تم إرسال الرسالة بنجاح</strong>
+                  <p style="margin-top: 0.25rem" data-i18n="contactPage.successBody">
+                    شكراً لتواصلك معنا. تم تسجيل رسالتك لدى فريق إدارة المرافق للمتابعة.
+                  </p>
+                </div>
+                <button type="button" id="contact-send-another" class="btn btn-outline btn-sm" data-i18n="contactPage.sendAnother">
+                  إرسال رسالة أخرى
+                </button>
+              </div>
+
+              <form id="contact-form" novalidate class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="contact_name">
+                    <span data-i18n="reportForm.fullNameLabel">الاسم الكامل</span>
+                    <span class="required-star">*</span>
+                  </label>
+                  <input id="contact_name" type="text" class="form-control" data-i18n-placeholder="reportForm.fullNamePlaceholder" required />
+                  <span id="err-contact_name" class="field-error hidden"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact_email">
+                    <span data-i18n="footer.emailLabel">البريد الإلكتروني</span>
+                    <span class="required-star">*</span>
+                  </label>
+                  <input id="contact_email" type="email" dir="ltr" class="form-control" data-i18n-placeholder="reportForm.emailPlaceholder" required />
+                  <span id="err-contact_email" class="field-error hidden"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact_phone" data-i18n="reportForm.phoneLabel">رقم الهاتف</label>
+                  <input id="contact_phone" type="tel" dir="ltr" class="form-control" data-i18n-placeholder="reportForm.phonePlaceholder" />
+                  <span id="err-contact_phone" class="field-error hidden"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact_subject">
+                    <span data-i18n="contactPage.subjectLabel">الموضوع</span>
+                    <span class="required-star">*</span>
+                  </label>
+                  <input id="contact_subject" type="text" class="form-control" data-i18n-placeholder="contactPage.subjectPlaceholder" required />
+                  <span id="err-contact_subject" class="field-error hidden"></span>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label class="form-label" for="contact_message">
+                    <span data-i18n="contactPage.messageLabel">الرسالة</span>
+                    <span class="required-star">*</span>
+                  </label>
+                  <textarea id="contact_message" class="form-control" rows="5" data-i18n-placeholder="contactPage.messagePlaceholder" required></textarea>
+                  <span id="err-contact_message" class="field-error hidden"></span>
+                </div>
+
+                <div class="form-group-full" style="display: flex; justify-content: flex-end">
+                  <button type="submit" id="contact-submit-btn" class="btn btn-primary">
+                    <span id="contact-submit-spinner" class="spinner hidden" style="border-top-color: #fff; border-color: rgba(255,255,255,0.3)"></span>
+                    <span id="contact-submit-text" data-i18n="contactPage.sendButton">إرسال الرسالة</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer no-print">
+      <div class="container">
+        <div class="footer-bottom" style="margin-top: 0; border-top: 0; padding-top: 0">
+          <p>© <span id="footer-year">2027</span> <span data-i18n="footer.rights">بوابة بَلاغ للصيانة. جميع الحقوق محفوظة.</span></p>
+          <p data-i18n="brand.institution">إدارة المرافق والعمليات المؤسسية</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/config.js" onerror="window.BALAGH_CONFIG=window.BALAGH_CONFIG||{}"></script>
+    <script type="module" src="js/report.js"></script>
+  </body>
+</html>

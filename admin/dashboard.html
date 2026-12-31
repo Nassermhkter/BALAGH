@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BALAGH | بَلاغ — Administration Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-page="admin-dashboard">
+    <div class="admin-shell">
+      <div id="admin-sidebar-backdrop" class="admin-sidebar-backdrop"></div>
+
+      <!-- Sidebar -->
+      <aside id="admin-sidebar" class="admin-sidebar">
+        <div>
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <a href="dashboard.html" class="brand-link brand-link--inverted">
+              <span class="brand-mark brand-mark--inverted" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+                  <path
+                    d="M7 9.5C7 8.119 8.119 7 9.5 7H22.5C23.881 7 25 8.119 25 9.5V19.5C25 20.881 23.881 22 22.5 22H14.5L9 26.5V22H9.5C8.119 22 7 20.881 7 19.5V9.5Z"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M12 13H20M12 16.5H17" stroke="#60A5FA" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-names">
+                  <span class="brand-name-en">BALAGH</span>
+                  <span class="brand-name-sep">|</span>
+                  <span class="brand-name-ar">بَلاغ</span>
+                </span>
+              </span>
+            </a>
+            <button
+              type="button"
+              id="admin-sidebar-close"
+              class="btn btn-ghost btn-icon admin-mobile-menu-btn"
+              style="color: #fff"
+              aria-label="Close"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="admin-sidebar-tag">
+            <p style="font-size: 0.78rem; font-weight: 700; color: var(--color-accent)" data-i18n="admin.portalTitle">
+              إدارة بَلاغ
+            </p>
+            <p style="font-size: 0.75rem; color: #cbd5e1" data-i18n="admin.portalSubtitle">
+              لوحة عمليات الصيانة والبلاغات
+            </p>
+          </div>
+
+          <nav class="admin-nav" aria-label="Admin sections">
+            <button type="button" class="admin-nav-btn active" data-admin-tab="overview">
+              <span data-i18n="admin.navOverview">نظرة عامة</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-admin-tab="reports">
+              <span data-i18n="admin.navReports">إدارة البلاغات</span>
+            </button>
+            <button type="button" class="admin-nav-btn" data-admin-tab="messages">
+              <span data-i18n="admin.navMessages">رسائل التواصل</span>
+            </button>
+          </nav>
+        </div>
+
+        <div style="border-top: 1px solid rgba(255,255,255,0.12); padding-top: 1rem; display: flex; flex-direction: column; gap: 0.55rem">
+          <div style="border-radius: var(--radius-md); background: rgba(255,255,255,0.06); padding: 0.65rem 0.85rem">
+            <p id="admin-profile-name" style="font-size: 0.85rem; font-weight: 700; color: #fff"></p>
+            <p id="admin-profile-email" dir="ltr" style="font-size: 0.75rem; color: #94a3b8"></p>
+          </div>
+          <a href="../index.html" class="admin-nav-btn" style="font-size: 0.82rem" data-i18n="admin.navPublicSite">
+            الموقع العام
+          </a>
+          <button type="button" id="admin-signout-btn" class="admin-nav-btn" style="color: #fda4af" data-i18n="admin.signOut">
+            تسجيل الخروج
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div style="display: flex; align-items: center; gap: 0.75rem">
+            <button type="button" id="admin-mobile-menu-btn" class="btn btn-ghost btn-icon admin-mobile-menu-btn" aria-label="Menu">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <span class="font-display" style="font-size: 1.05rem; font-weight: 800; color: var(--color-primary)" data-i18n="admin.portalTitle">
+              إدارة بَلاغ
+            </span>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-sm" data-lang-toggle data-i18n="nav.switchLanguage">
+            English
+          </button>
+        </header>
+
+        <main class="admin-content">
+          <div id="dashboard-error" class="alert alert-danger hidden" role="alert">
+            <p id="dashboard-error-msg"></p>
+          </div>
+
+          <div id="dashboard-loader" class="card" style="padding: 3.5rem; text-align: center">
+            <span class="spinner spinner-lg"></span>
+          </div>
+
+          <!-- TAB 1: Overview -->
+          <section data-admin-panel="overview" class="hidden" style="display: flex; flex-direction: column; gap: 1.5rem">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem">
+              <div>
+                <h1 class="section-title" style="margin-bottom: 0.2rem" data-i18n="admin.overviewTitle">
+                  نظرة عامة على العمليات
+                </h1>
+                <p style="font-size: 0.9rem; color: var(--color-text-muted)" data-i18n="admin.overviewSubtitle">
+                  مؤشرات مباشرة لبلاغات الصيانة ومعدلات الإنجاز.
+                </p>
+              </div>
+              <button type="button" id="refresh-data-btn" class="btn btn-outline btn-sm" data-i18n="admin.refresh">
+                تحديث البيانات
+              </button>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="card kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-label" data-i18n="admin.kpiTotal">إجمالي البلاغات</span>
+                  <span class="kpi-icon" style="background: #f1f5f9; color: var(--color-primary)">∑</span>
+                </div>
+                <p id="kpi-total" class="kpi-value">0</p>
+              </div>
+
+              <div class="card kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-label" data-i18n="admin.kpiNew">البلاغات الجديدة</span>
+                  <span class="kpi-icon" style="background: #eff6ff; color: #1d4ed8">●</span>
+                </div>
+                <p id="kpi-new" class="kpi-value">0</p>
+              </div>
+
+              <div class="card kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-label" data-i18n="admin.kpiInProgress">قيد التنفيذ</span>
+                  <span class="kpi-icon" style="background: #eef2ff; color: #4338ca">⚙</span>
+                </div>
+                <p id="kpi-in-progress" class="kpi-value">0</p>
+              </div>
+
+              <div class="card kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-label" data-i18n="admin.kpiCompleted">البلاغات المكتملة</span>
+                  <span class="kpi-icon" style="background: #ecfdf5; color: #047857">✓</span>
+                </div>
+                <p id="kpi-completed" class="kpi-value">0</p>
+              </div>
+
+              <div class="card kpi-card">
+                <div class="kpi-top">
+                  <span class="kpi-label" data-i18n="admin.kpiOverdue">المتأخرة (+72 ساعة)</span>
+                  <span class="kpi-icon" style="background: #fffbeb; color: #b45309">!</span>
+                </div>
+                <p id="kpi-overdue" class="kpi-value">0</p>
+              </div>
+            </div>
+
+            <div class="analytics-grid">
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title" data-i18n="admin.monthlyChart">التوزيع الشهري للبلاغات</h2>
+                </div>
+                <div id="monthly-chart" class="card-body"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title" data-i18n="admin.resolutionStats">إحصائيات الإنجاز</h2>
+                </div>
+                <div class="card-body" style="display: flex; flex-direction: column; gap: 1.15rem">
+                  <div class="grid-2">
+                    <div class="note-box">
+                      <p style="font-size: 0.75rem; color: var(--color-text-subtle)" data-i18n="admin.resolutionRate">
+                        نسبة الإغلاق والحل
+                      </p>
+                      <p id="stat-resolution-rate" class="font-display" style="font-size: 1.6rem; font-weight: 800; color: var(--color-primary)">
+                        0%
+                      </p>
+                    </div>
+                    <div class="note-box">
+                      <p style="font-size: 0.75rem; color: var(--color-text-subtle)" data-i18n="admin.avgResolutionTime">
+                        متوسط وقت الحل
+                      </p>
+                      <p id="stat-avg-time" class="font-display" style="font-size: 1.6rem; font-weight: 800; color: var(--color-primary)">
+                        —
+                      </p>
+                    </div>
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.88rem">
+                    <div style="display: flex; justify-content: space-between">
+                      <span style="color: var(--color-text-muted)" data-i18n="admin.underReviewCount">قيد المراجعة</span>
+                      <strong id="stat-under-review">0</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between">
+                      <span style="color: var(--color-text-muted)" data-i18n="admin.rejectedCount">المرفوضة</span>
+                      <strong id="stat-rejected">0</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between">
+                      <span style="color: var(--color-text-muted)" data-i18n="admin.kpiCompleted">البلاغات المكتملة</span>
+                      <strong id="stat-completed" style="color: #047857">0</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="analytics-grid" style="grid-template-columns: 5fr 7fr">
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title" data-i18n="admin.byCategory">البلاغات حسب الفئة</h2>
+                </div>
+                <div id="category-breakdown" class="card-body"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title" data-i18n="admin.recentReports">أحدث البلاغات</h2>
+                  <button type="button" id="overview-view-all-btn" class="btn btn-ghost btn-sm" data-i18n="admin.viewAllReports">
+                    عرض جميع البلاغات
+                  </button>
+                </div>
+                <div id="recent-reports-list" class="card-body" style="padding-block: 0.5rem"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: Reports Management -->
+          <section data-admin-panel="reports" class="hidden" style="display: flex; flex-direction: column; gap: 1.25rem">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem">
+              <div>
+                <h1 class="section-title" style="margin-bottom: 0.2rem" data-i18n="admin.reportsTitle">
+                  إدارة البلاغات
+                </h1>
+                <p style="font-size: 0.9rem; color: var(--color-text-muted)" data-i18n="admin.reportsSubtitle">
+                  ابحث وصفِّ وعيّن المسؤولين وعاين الصور المرفقة وحدّث حالة البلاغات.
+                </p>
+              </div>
+              <button type="button" id="export-csv-btn" class="btn btn-outline" data-i18n="admin.exportCsv">
+                تصدير CSV
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="card-body">
+                <div class="filters-grid">
+                  <input
+                    id="filter-search"
+                    type="search"
+                    class="form-control"
+                    data-i18n-placeholder="admin.searchPlaceholder"
+                  />
+                  <select id="filter-category" class="form-control"></select>
+                  <select id="filter-status" class="form-control"></select>
+                  <select id="filter-sort" class="form-control">
+                    <option value="newest" data-i18n="admin.sortNewest">الأحدث أولاً</option>
+                    <option value="oldest" data-i18n="admin.sortOldest">الأقدم أولاً</option>
+                    <option value="status" data-i18n="admin.sortStatus">الحالة</option>
+                    <option value="category" data-i18n="admin.sortCategory">الفئة</option>
+                  </select>
+                </div>
+
+                <div class="filters-row-bottom">
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem">
+                    <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem">
+                      <span data-i18n="admin.dateFrom">من تاريخ</span>
+                      <input id="filter-date-from" type="date" class="form-control" style="width: auto; padding: 0.35rem 0.5rem" />
+                    </label>
+                    <label style="display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem">
+                      <span data-i18n="admin.dateTo">إلى تاريخ</span>
+                      <input id="filter-date-to" type="date" class="form-control" style="width: auto; padding: 0.35rem 0.5rem" />
+                    </label>
+                    <button type="button" id="reset-filters-btn" class="btn btn-ghost btn-sm" data-i18n="admin.clearFilters">
+                      إعادة ضبط الفلاتر
+                    </button>
+                  </div>
+                  <p id="reports-showing-count" style="font-size: 0.8rem; font-weight: 600; color: var(--color-text-subtle)"></p>
+                </div>
+              </div>
+            </div>
+
+            <div id="reports-empty-state" class="card hidden">
+              <div class="card-body" style="text-align: center; padding: 3rem">
+                <p style="font-weight: 700; color: var(--color-primary)" data-i18n="admin.emptyTitle">لا توجد بلاغات مطابقة</p>
+                <p style="font-size: 0.88rem; color: var(--color-text-subtle); margin-top: 0.25rem" data-i18n="admin.emptySubtitle">
+                  جرّب مسح كلمات البحث أو تعديل فلاتر التاريخ والحالة.
+                </p>
+              </div>
+            </div>
+
+            <div id="reports-table-card" class="card" style="overflow: hidden">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="admin.colReference">الرقم المرجعي</th>
+                      <th data-i18n="admin.colReporter">المبلّغ</th>
+                      <th data-i18n="admin.colCategory">الفئة</th>
+                      <th data-i18n="admin.colLocation">الموقع</th>
+                      <th data-i18n="admin.colStatus">الحالة</th>
+                      <th data-i18n="admin.colAssignedTo">المسؤول المعين</th>
+                      <th data-i18n="admin.colSubmitted">تاريخ التقديم</th>
+                      <th style="text-align: end" data-i18n="admin.colActions">الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reports-table-body"></tbody>
+                </table>
+              </div>
+              <div id="reports-mobile-cards" class="mobile-report-cards"></div>
+            </div>
+          </section>
+
+          <!-- TAB 3: Contact Inquiries -->
+          <section data-admin-panel="messages" class="hidden" style="display: flex; flex-direction: column; gap: 1.25rem">
+            <div>
+              <h1 class="section-title" style="margin-bottom: 0.2rem" data-i18n="admin.messagesTitle">
+                رسائل التواصل الواردة
+              </h1>
+              <p style="font-size: 0.9rem; color: var(--color-text-muted)" data-i18n="admin.messagesSubtitle">
+                الاستفسارات المرسلة من صفحة اتصل بنا العامة.
+              </p>
+            </div>
+            <div id="messages-list" style="display: flex; flex-direction: column; gap: 1rem"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+      <div class="modal-card">
+        <h2 id="delete-modal-title" style="font-size: 1.15rem; font-weight: 800; color: var(--color-primary)" data-i18n="admin.deleteConfirmTitle">
+          حذف بلاغ الصيانة؟
+        </h2>
+        <p id="delete-modal-body" style="font-size: 0.9rem; color: var(--color-text-muted); margin-top: 0.65rem"></p>
+        <div class="modal-actions">
+          <button type="button" id="cancel-delete-btn" class="btn btn-outline" data-i18n="admin.cancel">إلغاء</button>
+          <button type="button" id="confirm-delete-btn" class="btn btn-danger" data-i18n="admin.confirmDelete">حذف نهائي</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/config.js" onerror="window.BALAGH_CONFIG=window.BALAGH_CONFIG||{}"></script>
+    <script type="module" src="../js/dashboard.js"></script>
+  </body>
+</html>

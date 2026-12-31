@@ -1,0 +1,144 @@
+/* ==========================================================================
+   BALAGH | بَلاغ — Responsive Layout Rules (CSS3)
+   Breakpoints: Tablet (<= 1024px) & Mobile (<= 768px)
+   ========================================================================== */
+
+.admin-mobile-menu-btn {
+  display: none;
+}
+
+.admin-sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .analytics-grid,
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-grid,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Admin responsive drawer sidebar */
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    z-index: 50;
+    transform: translateX(-110%);
+    transition: transform 220ms ease;
+    box-shadow: var(--shadow-lg);
+  }
+
+  html[dir="rtl"] .admin-sidebar {
+    transform: translateX(110%);
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .admin-sidebar-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background-color: rgba(15, 23, 42, 0.55);
+  }
+
+  .admin-mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links,
+  .header-actions {
+    display: none;
+  }
+
+  .mobile-controls {
+    display: flex;
+  }
+
+  .hero {
+    padding-block: 3rem;
+  }
+
+  .section {
+    padding-block: 2.75rem;
+  }
+
+  .grid-4,
+  .grid-3,
+  .grid-2,
+  .form-grid,
+  .summary-grid,
+  .footer-grid,
+  .filters-grid,
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-preview {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .upload-thumb {
+    width: 100%;
+    height: 11rem;
+  }
+
+  .admin-content {
+    padding: 1rem;
+  }
+
+  /* Switch desktop table to stacked cards on mobile */
+  .table-wrap {
+    display: none;
+  }
+
+  .mobile-report-cards {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-report-card {
+    padding: 1rem;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .mobile-report-card:last-child {
+    border-bottom: 0;
+  }
+}
