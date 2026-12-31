@@ -69,6 +69,7 @@
             <button type="button" class="admin-nav-btn" data-admin-tab="reports">
               <span data-i18n="admin.navReports">إدارة البلاغات</span>
             </button>
+            <button type="button" class="admin-nav-btn" data-admin-tab="achievements"><span>إدارة الإنجازات</span></button>
             <button type="button" class="admin-nav-btn" data-admin-tab="messages">
               <span data-i18n="admin.navMessages">رسائل التواصل</span>
             </button>
@@ -245,6 +246,32 @@
                 <div id="recent-reports-list" class="card-body" style="padding-block: 0.5rem"></div>
               </div>
             </div>
+          </section>
+
+
+          <!-- TAB: Achievements -->
+          <section data-admin-panel="achievements" class="hidden admin-achievements-panel">
+            <div>
+              <h1 class="section-title">إدارة الإنجازات والصور</h1>
+              <p class="admin-panel-subtitle">أضف صور أعمال الصيانة المكتملة، وانشرها لتظهر تلقائياً في الصفحة الرئيسية.</p>
+            </div>
+            <form id="achievement-form" class="card achievement-form">
+              <div class="card-body">
+                <h2 class="card-title">إضافة إنجاز جديد</h2>
+                <label class="form-label" for="achievement-title">عنوان الإنجاز</label>
+                <input class="form-control" id="achievement-title" maxlength="160" required placeholder="مثال: صيانة أبواب القاعة">
+                <label class="form-label" for="achievement-description">وصف مختصر</label>
+                <textarea class="form-control" id="achievement-description" rows="3" maxlength="1200" placeholder="اكتب تفاصيل العمل المنجز…"></textarea>
+                <div class="achievement-form-grid">
+                  <div><label class="form-label" for="achievement-date">تاريخ الإنجاز</label><input class="form-control" id="achievement-date" type="date" required></div>
+                  <div><label class="form-label" for="achievement-image">صورة العمل (JPG/PNG/WEBP، حتى 5 MB)</label><input class="form-control" id="achievement-image" type="file" accept="image/jpeg,image/png,image/webp" required></div>
+                </div>
+                <label class="achievement-publish-label"><input type="checkbox" id="achievement-published" checked> نشر الإنجاز على الصفحة الرئيسية فور الحفظ</label>
+                <button type="submit" class="btn btn-primary">حفظ الإنجاز</button>
+                <p id="achievement-status" class="alert hidden" role="status"></p>
+              </div>
+            </form>
+            <div><h2 class="card-title">الإنجازات المحفوظة</h2><div id="achievements-admin-list" class="admin-achievements-list"></div></div>
           </section>
 
           <!-- TAB 2: Reports Management -->
