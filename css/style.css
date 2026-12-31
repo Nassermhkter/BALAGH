@@ -1562,3 +1562,66 @@ textarea.form-control {
 .admin-achievement-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
 .admin-panel-subtitle{color:var(--color-text-muted);margin:.3rem 0 1rem}
 @media(max-width:700px){.achievement-form-grid,.admin-achievements-list{grid-template-columns:1fr}.admin-achievement-card{grid-template-columns:105px minmax(0,1fr);gap:.7rem;padding:.7rem}.admin-achievement-card>img{width:105px;height:105px}}
+
+
+/* Dark theme contrast and readable text hierarchy */
+:root[data-theme="dark"] {
+  --color-primary: #e7efff;
+  --color-primary-dark: #cbdaf3;
+  --color-primary-light: #b8c9e6;
+  --color-text: #f1f5fb;
+  --color-text-muted: #c3cede;
+  --color-text-subtle: #aab8cc;
+  --color-border: #33445c;
+}
+:root[data-theme="dark"] .section-title,
+:root[data-theme="dark"] .step-title,
+:root[data-theme="dark"] .category-title,
+:root[data-theme="dark"] .hero-panel-title,
+:root[data-theme="dark"] .footer-heading,
+:root[data-theme="dark"] .admin-achievement-info h3 {
+  color: #f1f5fb !important;
+}
+:root[data-theme="dark"] .eyebrow,
+:root[data-theme="dark"] .step-desc,
+:root[data-theme="dark"] .section-subtitle,
+:root[data-theme="dark"] .category-desc,
+:root[data-theme="dark"] .brand-sub,
+:root[data-theme="dark"] .admin-panel-subtitle,
+:root[data-theme="dark"] .admin-achievement-info p,
+:root[data-theme="dark"] .admin-achievement-info small {
+  color: #c3cede !important;
+}
+:root[data-theme="dark"] .nav-link,
+:root[data-theme="dark"] .mobile-drawer .nav-link,
+:root[data-theme="dark"] .footer-list a,
+:root[data-theme="dark"] .footer-desc {
+  color: #d7e0ed !important;
+}
+:root[data-theme="dark"] .nav-link:hover,
+:root[data-theme="dark"] .nav-link.active {
+  color: #ffffff !important;
+  background: rgba(96, 165, 250, .16);
+}
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .step-card,
+:root[data-theme="dark"] .category-card,
+:root[data-theme="dark"] .achievement-card {
+  color: #eaf0f8;
+}
+:root[data-theme="dark"] .form-label,
+:root[data-theme="dark"] label,
+:root[data-theme="dark"] .data-table th,
+:root[data-theme="dark"] .data-table td {
+  color: #e4ebf5;
+}
+:root[data-theme="dark"] .form-control::placeholder,
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #91a1b7;
+  opacity: 1;
+}
+:root[data-theme="dark"] .hero-panel-eyebrow,
+:root[data-theme="dark"] .hero-panel-title {
+  color: #f8fafc;
+}
