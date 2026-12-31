@@ -1,5 +1,5 @@
 // ============================================================================
-// BALAGH | بَلاغ — Public Report Submission & Contact Form Controller (ES6+)
+// BALAGHI | بَلاغي — Public Report Submission & Contact Form Controller (ES6+)
 // ============================================================================
 
 import {
