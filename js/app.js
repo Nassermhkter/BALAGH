@@ -1,3 +1,20 @@
+
+function initThemeToggle() {
+  const saved = localStorage.getItem('balagh-theme') || 'light';
+  document.documentElement.dataset.theme = saved;
+  const sync = () => document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.textContent = document.documentElement.dataset.theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
+    button.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'));
+  });
+  sync();
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => button.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('balagh-theme', next);
+    sync();
+  }));
+}
+
 // ============================================================================
 // BALAGH | بَلاغ — Core Utilities, Validation, Sanitization, Icons & Shell (ES6+)
 // ============================================================================
@@ -348,6 +365,7 @@ export function computeDashboardMetrics(reports, locale = 'en', now = new Date()
 
 /** Initialize shared header, mobile drawer, language switcher, and homepage category grid. */
 export function initPublicShell(onLanguageChange) {
+  initThemeToggle();
   applyLanguage(getLanguage());
 
   document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
