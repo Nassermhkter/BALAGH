@@ -1,6 +1,6 @@
-# BALAGH | بَلاغ — Smart Maintenance & Issue Reporting Portal
+# BALAGHI | بَلاغي — Smart Maintenance & Issue Reporting Portal
 
-**BALAGH | بَلاغ** is a bilingual (Arabic RTL / English LTR) institutional maintenance and facility issue reporting portal built strictly with **HTML5**, **CSS3**, and **Vanilla JavaScript (ES6+)** — with **zero frontend framework dependencies** — backed by **Supabase** (PostgreSQL, Auth, Row Level Security, and private Storage).
+**BALAGHI | بَلاغي** is a bilingual (Arabic RTL / English LTR) institutional maintenance and facility issue reporting portal built strictly with **HTML5**, **CSS3**, and **Vanilla JavaScript (ES6+)** — with **zero frontend framework dependencies** — backed by **Supabase** (PostgreSQL, Auth, Row Level Security, and private Storage).
 
 ---
 
@@ -23,7 +23,7 @@
 
 ## 1. Project Overview
 
-BALAGH streamlines facility maintenance operations from issue intake to resolution:
+BALAGHI streamlines facility maintenance operations from issue intake to resolution:
 - **Public Users** submit maintenance reports without creating an account, attach optional photographs securely, and receive an immediate unique reference number (e.g., `BLG-20270101-1001A3F`).
 - **Authorized Administrators** manage the full operational lifecycle inside `/admin/`: live KPIs, category and monthly charts, search/filter/sort, status updates, personnel assignment, internal administrative notes, complete audit history, CSV export, contact inquiries, and signed-URL image inspection.
 
@@ -60,7 +60,7 @@ BALAGH streamlines facility maintenance operations from issue intake to resoluti
 - **Hosting**: **Vercel** (`vercel.json` + `scripts/build-config.mjs`)
 
 ```text
-BALAGH/
+BALAGHI/
 ├── index.html
 ├── report.html
 ├── contact.html
@@ -186,7 +186,7 @@ Target repository: `https://github.com/Nassermhkter/balagh-maintenance-portal` (
 git init -b main
 git add .
 git status   # verify .env and js/config.js are NOT staged
-git commit -m "feat: implement BALAGH portal in pure HTML5, CSS3, and Vanilla JS"
+git commit -m "feat: implement BALAGHI portal in pure HTML5, CSS3, and Vanilla JS"
 gh repo create Nassermhkter/balagh-maintenance-portal --private --source=. --remote=origin --push
 ```
 
