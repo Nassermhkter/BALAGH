@@ -130,3 +130,12 @@ export async function submitContactMessage(payload) {
 
   if (error) throw error;
 }
+
+
+/** Create a time-limited link for a private report attachment. */
+export async function createReportAttachmentLink(path) {
+  if (!path) return null;
+  const { data, error } = await getSupabaseClient().storage.from(BUCKET_NAME).createSignedUrl(path, 60 * 60 * 24 * 7);
+  if (error) throw error;
+  return data?.signedUrl || null;
+}
