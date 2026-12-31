@@ -642,7 +642,8 @@ async function initDashboardPage() {
 
       allReports = reportsRes.data || [];
       allMessages = messagesRes.data || [];
-      await loadAchievements();
+      try { await loadAchievements(); }
+      catch (achievementError) { console.error('BALAGH achievements:', achievementError); setAchievementStatus('تعذر تحميل قائمة الإنجازات. تحقق من تطبيق ترحيل قاعدة البيانات 0004.', true); }
       refreshAllViews();
     } catch {
       const msgEl = document.getElementById('dashboard-error-msg');
