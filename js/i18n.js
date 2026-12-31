@@ -661,11 +661,7 @@ export const translations = {
   },
 };
 
-export function getLanguage() {
-  if (typeof window === 'undefined') return 'ar';
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  return stored === 'en' || stored === 'ar' ? stored : 'ar';
-}
+export function getLanguage() { return 'ar'; }
 
 export function getDict(lang = getLanguage()) {
   return translations[lang] || translations.ar;
@@ -675,14 +671,14 @@ function resolveKeyPath(obj, path) {
   return path.split('.').reduce((acc, part) => (acc ? acc[part] : undefined), obj);
 }
 
-export function applyLanguage(lang = getLanguage()) {
+export function applyLanguage() {
   if (typeof document === 'undefined') return;
-  const dir = lang === 'ar' ? 'rtl' : 'ltr';
-  document.documentElement.lang = lang;
-  document.documentElement.dir = dir;
-  window.localStorage.setItem(STORAGE_KEY, lang);
+  const lang = 'ar';
+  document.documentElement.lang = 'ar';
+  document.documentElement.dir = 'rtl';
+  window.localStorage.setItem(STORAGE_KEY, 'ar');
 
-  const dict = getDict(lang);
+  const dict = getDict('ar');
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
@@ -701,11 +697,4 @@ export function applyLanguage(lang = getLanguage()) {
   });
 }
 
-export function toggleLanguage(onChanged) {
-  const next = getLanguage() === 'ar' ? 'en' : 'ar';
-  applyLanguage(next);
-  if (typeof onChanged === 'function') {
-    onChanged(next);
-  }
-  return next;
-}
+export function toggleLanguage(onChanged) { applyLanguage('ar'); if (typeof onChanged === 'function') onChanged('ar'); return 'ar'; }
