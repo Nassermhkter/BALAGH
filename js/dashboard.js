@@ -31,7 +31,7 @@ import {
   renderStatusBadgeHtml,
 } from './app.js';
 import { requireAdminSession, signOutAdmin } from './auth.js';
-import { applyLanguage, getDict, getLanguage, toggleLanguage } from './i18n.js';
+import { applyLanguage, getDict, getLanguage } from './i18n.js';
 import { getSupabaseClient } from './supabase.js';
 
 const BUCKET_NAME = 'report-attachments';
@@ -45,9 +45,6 @@ function initAdminChrome(profile, onLangChange) {
   if (nameEl) nameEl.textContent = profile.full_name;
   if (emailEl) emailEl.textContent = profile.email;
 
-  document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => toggleLanguage(() => onLangChange?.()));
-  });
 
   document.getElementById('admin-signout-btn')?.addEventListener('click', () => signOutAdmin());
 
