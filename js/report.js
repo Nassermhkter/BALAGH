@@ -220,6 +220,7 @@ function initReportPage() {
       lastSubmittedReceipt = {
         ...result,
         ...validation.data,
+        image_path: imagePath,
       };
       renderReceipt(lastSubmittedReceipt);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -261,7 +262,7 @@ function initReportPage() {
       'الوصف: ' + receipt.description,
       'تاريخ التسجيل: ' + formatDateTime(receipt.created_at, getLanguage()),
       imageLine,
-    ].join('\\n');
+    ].join('\n');
     const url = 'https://wa.me/967776149718?text=' + encodeURIComponent(message);
     window.open(url, '_blank', 'noopener,noreferrer');
   });
