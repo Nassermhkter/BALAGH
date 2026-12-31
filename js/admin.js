@@ -9,14 +9,17 @@ import {
   isReportOverdue,
   renderStatusBadgeHtml,
   sanitizeText,
+  initThemeToggle,
 } from './app.js';
 import { requireAdminSession, signOutAdmin } from './auth.js';
-import { applyLanguage, getDict, getLanguage, toggleLanguage } from './i18n.js';
+import { applyLanguage, getDict, getLanguage } from './i18n.js';
 import { getSupabaseClient } from './supabase.js';
 
 const BUCKET_NAME = 'report-attachments';
 
 async function initReportDetailsPage() {
+  initThemeToggle();
+  applyLanguage('ar');
   const session = await requireAdminSession();
   if (!session) return;
 
@@ -158,9 +161,6 @@ async function initReportDetailsPage() {
   if (nameEl) nameEl.textContent = session.profile.full_name;
   if (emailEl) emailEl.textContent = session.profile.email;
 
-  document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
-    btn.addEventListener('click', () => toggleLanguage(renderAll));
-  });
   document.getElementById('admin-signout-btn')?.addEventListener('click', () => signOutAdmin());
 
   const sidebar = document.getElementById('admin-sidebar');
